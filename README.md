@@ -16,7 +16,7 @@
 
 ## 前置要求
 
-- dsh `>= 0.1.1-rc.2`
+- dsh `^0.3.0-alpha.1`（0.5.7 起适配新版会话与路由权限接口）
 - 机器上装了 `git` 且在 `PATH` 里
 - `pnpm` 可用（`dsh plugin` 底层转发给 pnpm）
 
@@ -30,7 +30,7 @@
 dsh plugin --profile <name> add @easytz/dsh-git
 ```
 
-`<name>` 是**必填**的 profile 名，不能省略——桌面版通常是 `web`，TUI 是 `tui`；不确定就看 `$DSH_HOME/profiles/` 下的目录名。想钉死版本就写 `@easytz/dsh-git@0.5.6`。
+`<name>` 是**必填**的 profile 名，不能省略——桌面版通常是 `web`，TUI 是 `tui`；不确定就看 `$DSH_HOME/profiles/` 下的目录名。想钉死版本就写 `@easytz/dsh-git@0.5.7`。
 
 插件自带 `dsh.bundle` 层（`cordis.patch.yml`），`dsh plugin add` 会同时完成「装进去」和「注册激活」，**不需要手写 patch**。
 
@@ -80,6 +80,7 @@ dsh plugin --profile <name> remove @easytz/dsh-git
 
 ## 已知限制
 
+- Git 接口仅允许已认证的 owner 身份访问；共享会话访问者不能操作本机仓库。
 - 撤销提交只支持最新一条（未推送走 `reset --mixed` 保留改动，已推送走 `revert` 生成反向提交）。
 - 推送被远端拒绝（需要先 pull）时面板不代劳，会提示去终端执行 `git pull`。
 - 未跟踪的新文件不会被「提交」按钮自动暂存——必须逐个点「+」明确选择，这是刻意设计。
@@ -97,7 +98,7 @@ A third-party plugin for [DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 ### Requirements
 
-- dsh `>= 0.1.1-rc.2`
+- dsh `^0.3.0-alpha.1` (0.5.7 adapts to the current session and route authorization APIs)
 - `git` installed and on `PATH`
 - `pnpm` available (`dsh plugin` shells out to pnpm)
 
@@ -111,7 +112,7 @@ From the command line:
 dsh plugin --profile <name> add @easytz/dsh-git
 ```
 
-`<name>` is **required** — your dsh profile (usually `web` for the desktop/web UI, `tui` for the TUI). Pin a version with `@easytz/dsh-git@0.5.6` if you want reproducibility. The package ships its own `dsh.bundle` layer, so `dsh plugin add` both installs **and** activates it; no hand-written patch needed.
+`<name>` is **required** — your dsh profile (usually `web` for the desktop/web UI, `tui` for the TUI). Pin a version with `@easytz/dsh-git@0.5.7` if you want reproducibility. The package ships its own `dsh.bundle` layer, so `dsh plugin add` both installs **and** activates it; no hand-written patch needed.
 
 Restart dsh — a **Git** button appears at the bottom of the sidebar.
 
@@ -134,6 +135,7 @@ dsh plugin --profile <name> remove @easytz/dsh-git
 
 ### Limitations
 
+- Git routes require an authenticated owner; shared-session viewers cannot access local repositories.
 - Undo only applies to the most recent commit.
 - Rejected pushes (remote ahead) are reported, not auto-resolved — run `git pull` in a terminal.
 - Untracked files must be staged explicitly.
