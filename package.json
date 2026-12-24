@@ -1,6 +1,6 @@
 {
   "name": "@easytz/dsh-git",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "Git 面板：看改动、暂存、提交、推送、切分支、翻历史，不用记命令。Visual Git panel for DeepSeek Harness: stage, commit, push, switch branches, browse history.",
   "type": "module",
   "main": "lib/index.js",
@@ -33,12 +33,12 @@
   },
   "license": "MIT",
   "engines": {
-    "dsh": "^0.3.0-alpha.1"
+    "dsh": "^0.3.0-alpha.1 || ^0.4.0-alpha.1"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.2.0-alpha.4",
-    "@deepseek-ai/dsh-host-webserver": "^0.3.0-alpha.1",
-    "@deepseek-ai/dsh-workspace": "^0.3.0-alpha.1"
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-alpha.1 || ^0.4.0-alpha.1",
+    "@deepseek-ai/dsh-workspace": "^0.3.0-alpha.1 || ^0.4.0-alpha.1"
   },
   "keywords": [
     "dsh-plugin",

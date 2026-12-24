@@ -173,3 +173,46 @@ test("resolveRepoPath: 工作区路径用正斜杠写也要能解析（Windows �
     await cleanup();
   }
 });
+
+test("resolveRepoPath: 兼容 DSH 0.4.0 工作区环境模型 (defaultEnvironmentId + environments.mainDirectory)", async () => {
+  const { root, cleanup } = await makeTree();
+  try {
+    await makeRepo(root, "sub");
+    const envCtx = {
+      workspaceRegistry: {
+        get: (id) => (id === "ws-env" ? { defaultEnvironmentId: "env-1" } : undefined),
+        environments: {
+          mainDirectory: (envId) => {
+            assert.equal(envId, "env-1");
+            return root;
+          }
+        }
+      }
+    };
+    assert.equal((await resolveRepoPath(envCtx, "ws-env")).path, root);
+    assert.equal((await resolveRepoPath(envCtx, "ws-env", "sub")).path, join(root, "sub"));
+  } finally {
+    await cleanup();
+  }
+});
+
+test("resolveRepoPath: 工作区环境未知或缺少主目录时返回 workspace-missing", async () => {
+  const throwingCtx = {
+    workspaceRegistry: {
+      get: () => ({ defaultEnvironmentId: "missing-env" }),
+      environments: {
+        mainDirectory: () => {
+          throw new Error("no environment has the id 'missing-env'");
+        }
+      }
+    }
+  };
+  assert.equal((await resolveRepoPath(throwingCtx, "ws-env")).error.code, "workspace-missing");
+
+  const missingEnvApiCtx = {
+    workspaceRegistry: {
+      get: () => ({ defaultEnvironmentId: "env-1" })
+    }
+  };
+  assert.equal((await resolveRepoPath(missingEnvApiCtx, "ws-env")).error.code, "workspace-missing");
+});
